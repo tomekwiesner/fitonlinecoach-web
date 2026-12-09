@@ -206,7 +206,6 @@
   .hero .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;
     letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:28px;
     opacity:0;animation:fadeUp .8s .2s forwards}
-  .hero .eyebrow::before{content:"";width:36px;height:1px;background:var(--lime)}
   .hero h1{font-size:clamp(2.6rem,7.2vw,6rem);font-weight:900;color:#fff;margin-bottom:28px}
   @media(max-width:400px){
     .hero h1{font-size:clamp(1.9rem,9.6vw,2.6rem)}
@@ -282,12 +281,6 @@
   .cena-warunek{display:block;margin-top:10px;font-size:.78rem;line-height:1.5;color:var(--muted)}
   .kwota{white-space:nowrap}
   .price-row.na-srodku{display:grid;grid-template-columns:auto;justify-content:center;align-self:stretch}
-  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;display:flex;
-    flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;
-    text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp 1s 1.8s forwards}
-  .scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--lime),transparent);display:block;
-    animation:cue 1.6s ease-in-out infinite}
-  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
   .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
     padding:22px 0;background:var(--black);position:relative;z-index:3}
@@ -296,11 +289,11 @@
     text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .marquee span b{color:var(--lime);font-weight:800}
   @keyframes marq{to{transform:translateX(-50%)}}
+  @media(max-width:980px){.marquee{display:none}}
 
   section{padding:130px 0;position:relative}
   .sec-label{display:flex;align-items:center;gap:16px;font-size:.75rem;font-weight:600;letter-spacing:.24em;
     text-transform:uppercase;color:var(--lime);margin-bottom:22px}
-  .sec-label::after{content:"";flex:0 0 48px;height:1px;background:var(--lime);opacity:.5}
   h2.sec-title{font-size:clamp(1.9rem,4vw,3.2rem);color:#fff;margin-bottom:18px;max-width:720px}
   .sec-sub{color:var(--muted);max-width:520px;font-size:1.02rem}
   .center{justify-content:center;text-align:center;margin-left:auto;margin-right:auto}
@@ -359,6 +352,8 @@
   .door{position:absolute;top:0;bottom:0;width:51%;background:var(--black);will-change:transform}
   .door-l{left:0}
   .door-r{right:0}
+  .dl-solo .door{display:none}
+  .dl-solo #whyLayer{position:relative}
   .stack-about{height:260vh}
   .stack-pin .divider{height:100%;min-height:0}
   .about-content{position:relative;z-index:2;width:100%}
@@ -717,6 +712,7 @@
   .plan-body h3{font-size:clamp(1.6rem,2.3vw,2.05rem);color:#fff;margin-bottom:10px}
   .plan-body>p{color:var(--muted);margin-bottom:16px;max-width:420px;font-size:.92rem;line-height:1.55}
   .plan-feats{list-style:none;margin-bottom:14px;width:100%}
+  #plan .plan-front .plan-feats{display:none}
   .plan-feats li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);
     color:#CFD8D2;font-size:.92rem}
   .plan-feats li::before{content:"—";color:var(--lime);font-weight:700}
@@ -727,6 +723,7 @@
   .plan-linia{display:block;margin-top:8px;font-size:.7rem;line-height:1.4;color:var(--muted);text-align:center;align-self:stretch}
   #plan .plan-linia + .plan-platnosc{margin-top:2px}
   .plan-hint{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;align-self:stretch}
+  .plan-hint:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
   .plan-flip-inner{position:relative;display:grid;transform-style:preserve-3d;
     transition:transform .8s cubic-bezier(.45,.05,.2,1)}
   .plan-flip.flipped .plan-flip-inner{transform:rotateY(180deg)}
@@ -807,8 +804,8 @@
     font-weight:700;font-size:1.02rem;color:#fff;line-height:1.4;transition:color .2s}
   .faq-item summary::-webkit-details-marker{display:none}
   .faq-item summary::after{content:"";flex:0 0 auto;align-self:flex-start;width:14px;height:14px;margin-top:.3em;
-    background:linear-gradient(var(--lime),var(--lime)) center/100% 2px no-repeat,
-      linear-gradient(var(--lime),var(--lime)) center/2px 100% no-repeat;
+    background:linear-gradient(var(--muted),var(--muted)) center/100% 2px no-repeat,
+      linear-gradient(var(--muted),var(--muted)) center/2px 100% no-repeat;
     transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .faq-item[open]:not(.zwija) summary::after{transform:rotate(45deg)}
   .faq-item summary:hover{color:var(--lime)}
@@ -864,8 +861,8 @@
   .yt h2 .yt-count{color:var(--lime)}
   .yt .yt-lead{margin:0 auto 24px}
   .yt-lista{list-style:none;display:grid;gap:12px;max-width:560px;margin:0 auto;padding:0;text-align:left}
-  .yt-karta{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--line);border-radius:14px;
-    background:rgba(255,255,255,.035);color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
+  .yt-karta{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid transparent;border-radius:14px;
+    background:transparent;color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
   .yt-karta:hover{border-color:rgba(153,230,109,.5);background:rgba(255,255,255,.06)}
   .yt-karta:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   .yt-min{position:relative;flex:0 0 120px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0b100d}
@@ -932,8 +929,6 @@
   .dl-foto{position:relative;flex:1 1 auto;height:100%;overflow:hidden}
   .dl-foto img,.dl-foto video{width:100%;height:100%;object-fit:cover;object-position:top;display:block;
     pointer-events:none}
-  .dl-tresc h3::before{content:"";display:block;width:36px;height:3px;background:var(--lime);
-    margin-bottom:17px;border-radius:2px}
   .dl-tresc h3{line-height:1.3;color:#fff;text-wrap:balance}
   .dl-tresc p{color:#B9C4BD}
   .dl-kropki{display:flex;justify-content:center;gap:0;margin:8.5px -5px -17.5px}
@@ -943,8 +938,6 @@
     background:rgba(255,255,255,.22);transition:background .25s,transform .25s}
   .dl-kropki button:hover::before{background:rgba(153,230,109,.6)}
   .dl-kropki button.on::before{background:var(--lime);transform:scale(1.25)}
-  .dl-podpis{margin-top:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-    color:#7A857E;text-align:center}
   .dl-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;
     border-radius:50%;border:1px solid rgba(200,230,210,.28);background:rgba(12,18,15,.72);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:1.5rem;
@@ -975,11 +968,9 @@
   .wa-teksty p{font-size:1.05rem;line-height:1.62}
   .wa-ster{display:flex;align-items:center;gap:12px;margin-top:32px}
   .wa-ster .dl-kropki{margin:-17.5px -5px;justify-content:flex-start}
-  #whyLayer .dl-podpis{text-align:left;margin-top:14px}
   @media(max-width:980px){
     .wa-grid{grid-template-columns:1fr;gap:26px;margin-top:30px}
     .wa-txt{max-width:none}
-    #whyLayer .dl-podpis{text-align:center}
     .wa-teksty h3{font-size:clamp(1.35rem,5.4vw,1.7rem)}
     .wa-teksty p{font-size:1rem}
     .wa-ster{justify-content:center;margin-top:22px}
@@ -1080,7 +1071,7 @@
   .foot-logo{height:72px;width:auto}
   .socials{display:flex;gap:12px}
   @media(max-width:340px){.socials{gap:4px}}
-  .socials a{width:46px;height:46px;border:1px solid var(--line);display:flex;align-items:center;
+  .socials a{width:46px;height:46px;border:1px solid transparent;display:flex;align-items:center;
     justify-content:center;transition:.25s;border-radius:2px}
   .socials a:hover{border-color:var(--lime);background:var(--lime)}
   .socials svg{width:19px;height:19px;fill:#CFD8D2;transition:.25s}
@@ -1122,7 +1113,6 @@
     .zapis-korzysci{margin-bottom:10px}
     .zapis-zgoda{margin-top:10px}
     .zapis button{margin-top:12px}
-    .scroll-cue{display:none}
     .talerz:nth-child(1){width:84px}
     .talerz:nth-child(2){width:96px}
     .talerz:nth-child(3){width:78px}
@@ -1181,7 +1171,6 @@
     .hero-actions{margin:clamp(0px,calc((100svh - 640px) / 4),28px) 0 0}
     #whyLayer .wa-grid{row-gap:0}
     #whyLayer .wa-txt{display:contents}
-    #whyLayer .dl-podpis{order:1;margin-top:12px}
     #whyLayer .wa-teksty{order:2;margin-top:26px}
     #whyLayer .wa-ster{order:3}
     #plan .plan-slider{margin-left:-16px;margin-right:-16px}
@@ -1190,7 +1179,8 @@
     #plan .plan-visual img{top:-60px;height:calc(100% + 120px);object-position:50% 38%}
     #plan .plan-body{padding:12px 16px 10px}
     #plan .plan-tag{margin-bottom:6px;padding:3px 12px}
-    #planTag{letter-spacing:.06em}
+    #planTag{letter-spacing:.02em;font-size:11px;padding-left:10px;padding-right:10px}
+    @media(max-width:330px){#planTag{text-transform:none}}
     #plan .plan-body h3{margin-bottom:6px}
     #plan .plan-body>p{margin-bottom:8px;line-height:1.42}
     #plan .plan-feats{margin-bottom:6px}
@@ -1206,9 +1196,9 @@
   :root{--nag:77px;--ekran:calc(100vh - var(--nag))}
   @supports (height:100svh){:root{--ekran:calc(100svh - var(--nag))}}
   @media(min-width:981px){
-    .topblok .manifest,#plan,#wideo,#faq,#zapis{min-height:var(--ekran);box-sizing:border-box;display:flex;flex-direction:column;
+    .topblok .manifest,#whyLayer,#plan,#wideo,#faq,#zapis{min-height:var(--ekran);box-sizing:border-box;display:flex;flex-direction:column;
       justify-content:center;padding-top:32px;padding-bottom:32px}
-    .topblok .manifest > .wrap,#plan > .wrap,#wideo > .wrap,#faq > .wrap,#zapis > .wrap{width:100%}
+    .topblok .manifest > .wrap,#whyLayer > .wrap,#plan > .wrap,#wideo > .wrap,#faq > .wrap,#zapis > .wrap{width:100%}
     .topblok .manifest{padding-bottom:150px}
     #zapis{min-height:calc(var(--ekran) - var(--stopka,0px))}
     #faq .faq-list{margin-top:28px}
@@ -1222,6 +1212,7 @@
   }
   @media(min-width:981px) and (max-height:760px){#plan .plan-body{padding-top:16px;padding-bottom:16px}#plan .plan-stats{margin:6px 0 8px;padding:6px 0}#plan .plan-platnosc{margin-top:4px}#plan .plan-hint{margin-top:4px}}
   .plan-back{position:absolute;inset:0}
+  @media(min-width:981px){.plan-back{position:relative;inset:auto}.plan-front>.plan-grid{height:100%}}
   .plan-back-grid{overflow:hidden}
   .plan-back-right{align-self:stretch;min-height:0;margin-top:0;gap:14px}
   .plan-screens{flex:1 1 0;min-height:0;padding-top:18px}
@@ -1335,7 +1326,6 @@
     #whyLayer .wa-teksty p{font-size:.9rem;line-height:1.5}
     #whyLayer .wa-ster{justify-content:flex-start;margin-top:14px}
     #whyLayer .wa-ster .dl-kropki{justify-content:flex-start}
-    #whyLayer .dl-podpis{text-align:left;margin-top:10px}
   }
   .jk-kropki{display:none}
   .zdrowie-nota a{color:var(--lime);text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:14px 0;margin:-14px 0}
@@ -1368,7 +1358,6 @@
     #plan .plan-front .plan-feats{display:none}
     #plan .plan-front .plan-body>p{font-size:.88rem;line-height:1.4}
   }
-  .om-wiecej{display:none}
   @media(min-width:981px){
     #aboutLayer .about-grid{gap:64px}
     #aboutPhoto .frame{max-width:min(100%,calc(100vh - 190px));margin:0 auto}
@@ -1398,17 +1387,10 @@
     #aboutPhoto{flex:1 1 0;min-height:120px;max-height:calc((100vw - 32px) * 1.4);display:flex;flex-direction:column}
     #aboutPhoto .frame{flex:1 1 0;min-height:0}
     #aboutPhoto .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-    .om-opis:not(.otwarty) ~ .roles,.om-opis:not(.otwarty) ~ .role-detail{display:none}
     #aboutLayer .roles{opacity:1;transform:none}
     #aboutText .sec-label{margin-bottom:8px}
     #aboutText .sec-title{font-size:1.45rem;margin-bottom:10px}
     #aboutText p{font-size:1rem;line-height:1.45;margin-bottom:7px;max-width:none}
-    .om-opis{overflow:hidden;max-height:calc(3 * 1.45 * 1rem);transition:max-height .45s ease;
-      -webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-    .om-opis.otwarty{-webkit-mask-image:none;mask-image:none}
-    #aboutOpis p{opacity:1;transform:none}
-    .om-wiecej{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 -10px;padding:0;border:0;background:none;
-      font:inherit;font-size:.85rem;font-weight:600}
     #aboutLayer .roles{margin:10px 0 6px;gap:6px}
     #aboutLayer .role{padding:7px 12px;font-size:.69rem;letter-spacing:.08em}
     #aboutLayer .role-detail{min-height:36px;margin-bottom:8px;padding:6px 12px;font-size:.8rem}
@@ -1441,7 +1423,7 @@
   @media(max-width:767px) and (max-height:700px){
     #aboutLayer .role-detail{min-height:30px;padding:4px 12px}
     .hero{padding-bottom:20px}
-    .om-wiecej{margin-bottom:0}
+    #aboutLayer .roles,#aboutLayer .role-detail{display:none}
     #zapis h2{font-size:1.25rem}
     #zapis .zapis-korzysci li{font-size:.78rem;line-height:1.4}
     #zapis .nl-grid > div > p{font-size:.85rem}
@@ -1465,7 +1447,6 @@
     #whyLayer .wa-teksty h3{font-size:.92rem}
     #whyLayer .wa-teksty p{font-size:.84rem}
     #whyLayer .why-content{padding-left:20px;padding-right:20px}
-    #whyLayer .dl-podpis{display:none}
   }
   @media(max-width:767px) and (min-height:720px){
     #whyLayer .why-head .sec-label{margin-bottom:16px}
@@ -1474,7 +1455,6 @@
     #whyLayer .wa-teksty h3{font-size:1.1rem;margin-bottom:10px}
     #whyLayer .wa-teksty p{font-size:.95rem;line-height:1.55}
     #whyLayer .wa-ster{margin-top:20px}
-    #whyLayer .dl-podpis{display:block;margin-top:14px}
   }
   @media(min-width:380px) and (max-width:767px) and (min-height:800px){
     #whyLayer .sec-title{font-size:1.75rem}
@@ -1487,7 +1467,6 @@
     #whyLayer .why-head .sec-label{margin-bottom:16px}
     #whyLayer .wa-grid{margin-top:28px}
     #whyLayer .wa-ster{margin-top:18px}
-    #whyLayer .dl-podpis{display:block;margin-top:12px}
   }
   @media(min-width:361px) and (max-width:767px) and (max-height:719px){
     #whyLayer .wa-grid{grid-template-columns:50% 1fr;column-gap:14px;margin-top:32px}
@@ -1507,7 +1486,7 @@
 }
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pl-PL","mainEntity":[{"@type":"Question","name":"Ile czasu zajmuje trening?","acceptedAnswer":{"@type":"Answer","text":"Jeden trening zajmie Ci 45–70 min. Zanim wybierzesz plan, możesz sprawdzić, ile treningów jest przewidzianych w tygodniu."}},{"@type":"Question","name":"Pierwszy raz na siłowni — czy dam radę?","acceptedAnswer":{"@type":"Answer","text":"Tak, każdy plan został zbudowany i przedstawiony w ten sposób, aby był zrozumiały i możliwy do wykonania. Jeśli właśnie zaczynasz swoją treningową przygodę — sprawdź Plan „Początek”."}},{"@type":"Question","name":"Czy mogę najpierw spróbować?","acceptedAnswer":{"@type":"Answer","text":"Tak. Pierwszy tydzień planu masz za darmo przez 7 dni i bez podawania karty. Darmowy tydzień przysługuje raz i kończy się sam, bez opłat. Potem decydujesz, czy kupujesz cały plan."}},{"@type":"Question","name":"Od ilu lat można korzystać z aplikacji?","acceptedAnswer":{"@type":"Answer","text":"Z aplikacji FitOnlineCoach, także z planów i opieki, mogą korzystać wyłącznie osoby pełnoletnie (od 18 lat)."}},{"@type":"Question","name":"Czym różni się opieka indywidualna od gotowego planu?","acceptedAnswer":{"@type":"Answer","text":"Gotowy plan kupujesz raz i realizujesz samodzielnie w aplikacji. Opieka indywidualna online to abonament. Plan powstaje po wywiadzie zdrowotnym i treningowym, specjalnie dla Ciebie. W ciągu 4 tygodni trwania planu masz stały kontakt z trenerem na czacie."}},{"@type":"Question","name":"Jaki sprzęt jest potrzebny?","acceptedAnswer":{"@type":"Answer","text":"To zależy od planu. Pełną listę sprzętu widzisz na karcie planu i w aplikacji, zanim kupisz."}},{"@type":"Question","name":"Nie mam sprzętu ani karnetu — czy mogę ćwiczyć w domu?","acceptedAnswer":{"@type":"Answer","text":"Plan „Początek” jest na siłownię. Pełną listę sprzętu widzisz na karcie planu."}},{"@type":"Question","name":"Jak długo mam dostęp do planu?","acceptedAnswer":{"@type":"Answer","text":"Bezterminowo, dopóki masz konto — płacisz raz, a plan zostaje z Tobą. Chcesz przejść go drugi raz? Restart masz bez dopłaty."}},{"@type":"Question","name":"Mam kontuzję albo problemy zdrowotne — czy mogę trenować?","acceptedAnswer":{"@type":"Answer","text":"Przed pierwszym treningiem porozmawiaj z lekarzem, jeśli chorujesz na serce, masz cukrzycę albo świeży uraz. To samo dotyczy ciąży, okresu krótko po porodzie i powrotu do aktywności po długiej przerwie. Jeśli masz jakiekolwiek wątpliwości co do swojego zdrowia, bezpośrednia konsultacja z lekarzem, fizjoterapeutą lub trenerem to świetny pomysł. Regularne badania to część zdrowego trybu życia."}},{"@type":"Question","name":"Kiedy przerwać trening?","acceptedAnswer":{"@type":"Answer","text":"Normalne są: zadyszka, zmęczenie mięśni w trakcie i bóle mięśniowe 1–2 dni po treningu. Przerwij ćwiczenie i odpocznij, jeśli pojawi się: ból w klatce piersiowej, duszności, zawroty głowy, kołatanie serca, ostry ból stawu, nagły ból pleców. W przypadku wystąpienia powyższych objawów, przed kolejnym treningiem skonsultuj się ze specjalistą."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pl-PL","mainEntity":[{"@type":"Question","name":"Pierwszy raz na siłowni — czy dam radę?","acceptedAnswer":{"@type":"Answer","text":"Tak. Plan „Początek” jest dla zaczynających i wracających."}},{"@type":"Question","name":"Czy mogę najpierw spróbować?","acceptedAnswer":{"@type":"Answer","text":"Tak. Pierwszy tydzień planu masz za darmo przez 7 dni i bez podawania karty. Darmowy tydzień przysługuje raz i kończy się sam, bez opłat. Potem decydujesz, czy kupujesz cały plan."}},{"@type":"Question","name":"Od ilu lat można korzystać z aplikacji?","acceptedAnswer":{"@type":"Answer","text":"Z aplikacji FitOnlineCoach, także z planów i opieki, mogą korzystać wyłącznie osoby pełnoletnie (od 18 lat)."}},{"@type":"Question","name":"Czym różni się opieka indywidualna od gotowego planu?","acceptedAnswer":{"@type":"Answer","text":"Gotowy plan kupujesz raz i realizujesz samodzielnie w aplikacji. Opieka indywidualna online to abonament. Plan powstaje po wywiadzie zdrowotnym i treningowym, specjalnie dla Ciebie. W ciągu 4 tygodni trwania planu masz stały kontakt z trenerem na czacie."}},{"@type":"Question","name":"Czy mogę ćwiczyć w domu?","acceptedAnswer":{"@type":"Answer","text":"Plan „Początek” jest na siłownię. Pełną listę sprzętu widzisz na karcie planu."}},{"@type":"Question","name":"Jak długo mam dostęp do planu?","acceptedAnswer":{"@type":"Answer","text":"Bezterminowo, dopóki masz konto — płacisz raz, a plan zostaje z Tobą. Chcesz przejść go drugi raz? Restart masz bez dopłaty."}},{"@type":"Question","name":"Mam kontuzję albo problemy zdrowotne — czy mogę trenować?","acceptedAnswer":{"@type":"Answer","text":"Przed pierwszym treningiem porozmawiaj z lekarzem, jeśli chorujesz na serce, masz cukrzycę albo świeży uraz. To samo dotyczy ciąży, okresu krótko po porodzie i powrotu do aktywności po długiej przerwie. Masz inne wątpliwości co do swojego zdrowia? Skonsultuj się z lekarzem lub fizjoterapeutą."}},{"@type":"Question","name":"Kiedy przerwać trening?","acceptedAnswer":{"@type":"Answer","text":"Normalne są: zadyszka, zmęczenie mięśni w trakcie i bóle mięśniowe 1–2 dni po treningu. Przerwij ćwiczenie i odpocznij, jeśli pojawi się: ból w klatce piersiowej, duszności, zawroty głowy, kołatanie serca, ostry ból stawu, nagły ból pleców. W przypadku wystąpienia powyższych objawów, przed kolejnym treningiem skonsultuj się ze specjalistą."}}]}
 </script>
 </head>
 <body>
@@ -1554,7 +1533,6 @@
   </div>
 </div>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header id="header">
   <div class="wrap">
@@ -1578,7 +1556,6 @@
 <main>
 
 <div class="topblok" id="topblok">
-  <span class="tb-wzor" aria-hidden="true"></span>
 
   <div class="talerze" aria-hidden="true">
     <div class="talerz" data-kat="-24"><img class="t3d-cialo" src="assets/talerze3d/talerz_green10_cialo.webp" alt=""><img class="t3d-napis" src="assets/talerze3d/talerz_green10_napis-lekki.webp" alt=""></div>
@@ -1601,9 +1578,8 @@
       <span class="w" style="animation-delay:.55s">który</span>
       <span class="w outline" style="animation-delay:.75s">rozumiesz.</span>
     </h1>
-    <p class="lead"><span class="lead-omin" aria-hidden="true"></span>Plany treningowe z&nbsp;poradnikiem wideo do każdego ćwiczenia w&nbsp;aplikacji FitOnlineCoach.
-      Plan na siłownię.
-      Po polsku, konkretnie, bez ściemy.</p>
+    <p class="lead"><span class="lead-omin" aria-hidden="true"></span>Plany treningowe z&nbsp;poradnikiem wideo do każdego ćwiczenia.
+      Aplikacja FitOnlineCoach dostępna w&nbsp;telefonie, komputerze i&nbsp;tablecie.</p>
     <div class="hero-actions">
       <a class="btn btn-lime btn-join obw" href="https://app.fitonlinecoach.com/plany" target="_blank" rel="noopener">
         <span class="bj-main">Dołącz</span>
@@ -1611,7 +1587,6 @@
       </a>
     </div>
   </div>
-  <div class="scroll-cue">Przewiń<i></i></div>
 </div>
  </div>
 </div>
@@ -1627,15 +1602,14 @@
 </section>
 </div>
 
-<div class="stack" id="dlaczego">
-  <div class="stack-pin">
+<div class="dl-solo" id="dlaczego">
 
     <section class="layer layer-over" id="whyLayer">
       <span class="door door-l" id="doorL" aria-hidden="true"></span>
       <span class="door door-r" id="doorR" aria-hidden="true"></span>
       <div class="wrap why-content">
       <div class="why-head" id="whyHead">
-          <div class="sec-label rv">01 — Dlaczego FitOnlineCoach</div>
+          <div class="sec-label rv">Dlaczego FitOnlineCoach</div>
           <h2 class="sec-title rv rv2">Trener, fizjoterapeuta i&nbsp;dietetyk. <br>Jeden spójny plan.</h2>
         </div>
         <div class="wa-grid rv rv3">
@@ -1663,16 +1637,16 @@
         <div class="wa-txt">
           <div class="wa-teksty" id="dlTeksty">
             <div class="dl-tresc on">
-              <h3>Nie wiesz, jak wykonywać ćwiczenia?</h3>
-              <p>Każde ćwiczenie w&nbsp;planie ma swój poradnik wideo. Widzisz dokładnie, jak się ruszać, bez zgadywania. Dobra technika zmniejsza ryzyko kontuzji.</p>
+              <h3>Nie wiesz, jak ćwiczyć?</h3>
+              <p>Każde ćwiczenie w&nbsp;planie ma poradnik wideo.</p>
             </div>
             <div class="dl-tresc">
               <h3>Zobacz swój plan</h3>
-              <p>Tak wygląda plan „Początek” w&nbsp;aplikacji: film o&nbsp;planie, a&nbsp;pod nim wszystkie treningi. Widzisz, co zrobisz, zanim zaczniesz.</p>
+              <p>Poznaj i&nbsp;zrozum swój plan treningowy.</p>
             </div>
             <div class="dl-tresc">
-              <h3>Nie masz czasu na trening?</h3>
-              <p>3 treningi w&nbsp;tygodniu po 45–70 minut&nbsp;— resztę zostaw życiu. Plan masz w&nbsp;telefonie, a&nbsp;treningi wpisujesz prosto do kalendarza.</p>
+              <h3>Nie masz czasu?</h3>
+              <p>Trening wpisany w&nbsp;kalendarz, trudniej pominąć.</p>
             </div>
           </div>
           <div class="wa-ster">
@@ -1682,153 +1656,16 @@
               <button type="button" data-ekran="2" aria-label="Ekran 3 z 3" aria-current="false"></button>
             </div>
           </div>
-          <p class="dl-podpis">Przesuń, żeby zobaczyć więcej</p>
         </div>
         </div>
       </div>
     </section>
 
-    <section class="layer layer-under how">
-      <div class="wrap">
-        <div class="how-grid">
-          <div class="how-left">
-            <div class="sec-label rv">02 — Jak to działa</div>
-            <h2 class="sec-title rv rv2">Trzy kroki<br>do pierwszego<br>treningu.</h2>
-            <p class="sec-sub rv rv3">Kupujesz, odpowiadasz na kilka pytań o&nbsp;zdrowie, trenujesz.</p>
-          </div>
-          <div class="steps">
-            <div class="stp" data-step tabindex="0">
-              <span class="n">01</span>
-              <div><h3>Wybierz plan</h3><p>Plan „Początek” dla zaczynających i&nbsp;wracających. Kupujesz raz, a&nbsp;dostęp jest bezterminowy.</p></div>
-              <div class="jk-pop" aria-hidden="true">
-                <a class="jk-scene jk-s1" href="#plan" tabindex="-1">
-                  <div class="jk-bar"><i></i><i></i><i></i><span>fitonlinecoach.com</span></div>
-                  <div class="jk-card">
-                    <img loading="lazy" decoding="async" src="assets/jak/plan.webp" alt="" width="300" height="402">
-                    <div class="jk-d">
-                      <div class="jk-fl">
-                        <div class="jk-ey">Plan treningowy</div>
-                        <div class="jk-t">Początek</div>
-                        <div class="jk-m">4 tygodnie, wideo do każdego ćwiczenia</div>
-                        <div class="jk-pr">79 zł<small>płacisz raz</small></div>
-                      </div>
-                      <div class="jk-btn">Kup plan</div>
-                    </div>
-                  </div>
-                  <div class="jk-toast">
-                    <div class="jk-ok"><svg viewBox="0 0 16 14"><path pathLength="1" d="M2 7.5 L6.2 11.5 L14 2.5"/></svg></div>
-                    <div class="jk-tt jk-fl"><b>Plan jest Twój</b><span>Czeka na Ciebie w&nbsp;aplikacji</span></div>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div class="stp" data-step tabindex="0">
-              <span class="n">02</span>
-              <div><h3>Otwórz w&nbsp;telefonie</h3><p>Plan działa w&nbsp;aplikacji, którą otworzysz na telefonie, tablecie i&nbsp;komputerze.</p></div>
-              <div class="jk-pop" aria-hidden="true">
-                <div class="jk-scene jk-s2">
-                  <div class="jk-ph">
-                    <img loading="lazy" decoding="async" src="assets/3d/fon_dl_1.webp" alt="" width="593" height="1174">
-                    <div class="jk-scr">
-                      <div class="jk-home">
-                        <div class="jk-clk">9:41</div>
-                        <i style="left:20px;top:62px"></i><i style="left:62px;top:62px"></i><i style="left:104px;top:62px"></i><i style="left:146px;top:62px"></i>
-                        <i style="left:20px;top:118px"></i><i style="left:104px;top:118px"></i><i style="left:146px;top:118px"></i>
-                        <i style="left:20px;top:174px"></i><i style="left:62px;top:174px"></i>
-                        <i class="jk-dock"></i>
-                        <div class="jk-ico"><img loading="lazy" decoding="async" src="assets/apple-touch-icon-180.png" alt=""><span>FitOnlineCoach</span></div>
-                      </div>
-                      <div class="jk-brw">
-                        <img loading="lazy" decoding="async" class="jk-www" src="assets/jak/strona-telefon.webp" alt="">
-                        <div class="jk-st">9:41</div>
-                        <div class="jk-url">fitonlinecoach.com</div>
-                        <div class="jk-tb">
-                          <svg style="left:18px" viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13"/></svg>
-                          <svg style="left:55px" viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13"/></svg>
-                          <svg style="left:92px" viewBox="0 0 16 16"><path d="M8 10 V1.5 M5 4.5 L8 1.5 L11 4.5 M5 7 H3.5 V14.5 H12.5 V7 H11"/></svg>
-                          <svg style="left:129px" viewBox="0 0 16 16"><path d="M8 4 C6 2.5 3.5 2.5 2 3 V13 C3.5 12.5 6 12.5 8 14 C10 12.5 12.5 12.5 14 13 V3 C12.5 2.5 10 2.5 8 4 V14"/></svg>
-                          <svg style="left:166px" viewBox="0 0 16 16"><path d="M5 5 H13 V13 H5 Z M3 11 V3 H11"/></svg>
-                        </div>
-                      </div>
-                      <div class="jk-sheet">
-                        <i class="jk-grab"></i>
-                        <div class="jk-hd"><img loading="lazy" decoding="async" src="assets/apple-touch-icon-180.png" alt=""><b>FitOnlineCoach</b><span>fitonlinecoach.com</span></div>
-                        <div class="jk-rows jk-fl">
-                          <div>Kopiuj<svg viewBox="0 0 16 16"><path d="M5 5 H13 V14 H5 Z M3 11 V2 H10"/></svg></div>
-                          <div class="jk-hl">Dodaj do ekranu głównego<svg viewBox="0 0 16 16"><path d="M2.5 2.5 H13.5 V13.5 H2.5 Z M8 5 V11 M5 8 H11"/></svg></div>
-                          <div>Dodaj zakładkę<svg viewBox="0 0 16 16"><path d="M8 4 C6 2.5 3.5 2.5 2 3 V13 C3.5 12.5 6 12.5 8 14 C10 12.5 12.5 12.5 14 13 V3 C12.5 2.5 10 2.5 8 4 V14"/></svg></div>
-                          <div>Znajdź na stronie<svg viewBox="0 0 16 16"><path d="M7 2.5 A4.5 4.5 0 1 0 7 11.5 A4.5 4.5 0 1 0 7 2.5 M10.3 10.3 L14 14"/></svg></div>
-                        </div>
-                      </div>
-                      <img loading="lazy" decoding="async" class="jk-app" src="assets/jak/trening.webp" alt="">
-                      <i class="jk-tap"></i>
-                      <i class="jk-isl"></i>
-                      <i class="jk-gls"></i>
-                    </div>
-                  </div>
-                  <div class="jk-lgd">
-                    <span class="jk-ey">Bez sklepu z&nbsp;aplikacjami</span>
-                    <div class="jk-li"><i>1</i><span>Otwórz stronę w&nbsp;telefonie</span></div>
-                    <div class="jk-li"><i>2</i><span>Dodaj do ekranu głównego</span></div>
-                    <div class="jk-li"><i>3</i><span>Ikona FOC otwiera Twój plan</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="stp" data-step tabindex="0">
-              <span class="n">03</span>
-              <div><h3>Trenuj z&nbsp;wideo</h3><p>Przy każdym ćwiczeniu masz poradnik wideo po polsku. Oglądasz, powtarzasz, robisz postępy.</p></div>
-              <div class="jk-pop" aria-hidden="true">
-                <div class="jk-scene jk-s3">
-                  <div class="jk-ch">
-                    <div class="jk-chh">Twój postęp</div>
-                    <div class="jk-chs">rekordy zapisują się same</div>
-                    <svg viewBox="0 0 316 120" preserveAspectRatio="none">
-                      <defs><linearGradient id="jk-a3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99E66D" stop-opacity=".22"/><stop offset="1" stop-color="#99E66D" stop-opacity="0"/></linearGradient></defs>
-                      <line class="jk-gr" x1="0" y1="30" x2="316" y2="30"/><line class="jk-gr" x1="0" y1="60" x2="316" y2="60"/><line class="jk-gr" x1="0" y1="90" x2="316" y2="90"/>
-                      <path class="jk-ar" d="M18 100 L86 88 L156 76 L226 58 L292 32 L292 120 L18 120 Z"/>
-                      <path class="jk-ln" pathLength="1" d="M18 100 L86 88 L156 76 L226 58 L292 32"/>
-                      <circle class="jk-pt" cx="18" cy="100" r="3.6"/>
-                      <circle class="jk-pt" cx="86" cy="88" r="3.6"/>
-                      <circle class="jk-pt" cx="156" cy="76" r="3.6"/>
-                      <circle class="jk-pt" cx="226" cy="58" r="3.6"/>
-                      <circle class="jk-pt jk-pl" cx="292" cy="32" r="5"/>
-                      <circle class="jk-rg" cx="292" cy="32" r="5"/>
-                    </svg>
-                    <div class="jk-bd"><small>Nowy rekord</small><b>+2 powtórzenia</b></div>
-                  </div>
-                  <div class="jk-tips jk-fl">
-                    <span class="jk-ey">Wskazówki z&nbsp;poradnika</span>
-                    <div><i>1</i><span>Ustaw dłonie przy krawędzi skrzyni</span></div>
-                    <div><i>2</i><span>Dobierz wysokość — im wyższa skrzynia, tym łatwiej</span></div>
-                    <div><i>3</i><span>Utrzymuj ciało w&nbsp;jednej linii</span></div>
-                  </div>
-                  <div class="jk-ttl">
-                    <span class="jk-ey">Trening A<em> · </em>tydzień 4</span>
-                    <b>Pompki na podwyższeniu</b>
-                    <span>Poradnik po polsku</span>
-                  </div>
-                  <div class="jk-vid">
-                    <img loading="lazy" decoding="async" src="assets/jak/pompki-apka.webp" alt="" width="720" height="406">
-                    <video muted playsinline preload="none" data-src="assets/jak/pompki-apka.mp4"></video>
-                    <span class="jk-tag"><b></b>Poradnik wideo</span>
-                    <i class="jk-vbar"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="jk-kropki" aria-hidden="true"><i class="on"></i><i></i><i></i><span>Przesuń w&nbsp;bok</span></div>
-        </div>
-      </div>
-    </section>
-
-  </div>
 </div>
 
 <section id="plan">
   <div class="wrap">
-    <div class="sec-label rv">03 — Plany treningowe</div>
+    <div class="sec-label rv">Plany treningowe</div>
     <h2 class="sec-title rv rv2">Zacznij od planu <br>dla siebie.</h2>
     <div class="plan-slider rv rv3" id="planSlider">
     <div class="plan-flip" id="planFlip">
@@ -1840,10 +1677,9 @@
             <div class="plan-body">
               <span class="plan-tag" id="planTag">Dla początkujących · na&nbsp;siłownię</span>
               <h3 id="planTitle">Początek</h3>
-              <p id="planDesc">Cztery tygodnie prostych, konkretnych treningów angażujących całe ciało.</p>
+              <p id="planDesc">Proste treningi całego ciała.</p>
               <ul class="plan-feats" id="planFeats">
                 <li>Poradnik wideo do każdego ćwiczenia</li>
-                <li>Wszystko po polsku, krok po kroku</li>
                 <li>Działa w&nbsp;telefonie, tablecie i&nbsp;komputerze</li>
               </ul>
               <div class="plan-stats">
@@ -1859,8 +1695,7 @@
                 </a>
               </div>
               <span class="plan-linia">Bez abonamentu. Dostęp bezterminowy.</span>
-              <span class="plan-platnosc">Karta, BLIK, Przelewy24, Google Pay, Apple Pay</span>
-              <span class="plan-hint" role="button" tabindex="0">Kliknij — szczegóły planu →</span>
+              <span class="plan-hint" role="button" tabindex="0">Szczegóły planu →</span>
             </div>
           </div>
         </div>
@@ -1868,7 +1703,6 @@
         <div class="plan-face plan-back">
           <div class="plan-back-grid">
             <div>
-              <span class="plan-tag">Plan „Początek” od środka</span>
               <h3>Co dostajesz?</h3>
               <ul class="plan-feats">
                 <li>4 tygodnie treningu — 3 dni w&nbsp;tygodniu</li>
@@ -1898,7 +1732,7 @@
                   <span class="bj-sub">79 zł — jednorazowo</span>
                 </a>
               </div>
-              <span class="plan-hint" role="button" tabindex="0">Kliknij — wróć do planu →</span>
+              <span class="plan-hint" role="button" tabindex="0">Wróć do planu</span>
             </div>
           </div>
         </div>
@@ -1932,18 +1766,14 @@
             <div class="frame"><img src="assets/tomek_czapka.jpg" srcset="assets/tomek_czapka-800.webp 800w, assets/tomek_czapka-1200.webp 1200w" sizes="(min-width: 981px) 600px, (min-width: 600px) 100vw, 130vw" alt="Tomek Wiesner, trener personalny FitOnlineCoach, w czapce i koszulce z logo FOC" width="1200" height="1200" loading="lazy" decoding="async"></div>
           </div>
           <div id="aboutText">
-            <div class="sec-label rv">04 — O&nbsp;mnie</div>
+            <div class="sec-label rv">O&nbsp;mnie</div>
             <h2 class="sec-title rv rv2">Cześć,<br>jestem Tomek.</h2>
             <div class="om-opis" id="aboutOpis">
             <p class="rv rv3">Jako trener personalny, fizjoterapeuta i&nbsp;dietetyk patrzę na Twój trening
               z&nbsp;trzech stron naraz — dzięki temu plan jest skuteczny, bezpieczny i&nbsp;możliwy do pogodzenia
               z&nbsp;normalnym życiem.</p>
-            <p class="rv rv3">Od 2010 roku codziennie planuję i&nbsp;prowadzę treningi dla swoich klientów,
-              dlatego masz pewność, że moje plany treningowe to coś więcej niż Ctrl+C / Ctrl+V.</p>
-            <p class="rv rv3">Wierzę w&nbsp;złoty środek — mądry ruch, proste zasady odżywiania
-              i&nbsp;systematyczność, którą utrzymasz latami.</p>
+            <p class="rv rv3">Od 2010 roku codziennie planuję i&nbsp;prowadzę treningi dla klientów.</p>
             </div>
-            <button class="om-wiecej" id="aboutMore" type="button" aria-expanded="false" aria-controls="aboutOpis">Czytaj dalej</button>
             <div class="roles rv rv4" id="roles">
               <button class="role" type="button" aria-pressed="false" data-detail="Szkolenia EXOS, EPI – NCSC, IFBB i inne"><span>Trener personalny</span></button>
               <button class="role" type="button" aria-pressed="false" data-detail="mgr fizjoterapii — AWF Katowice"><span>Fizjoterapeuta</span></button>
@@ -1964,9 +1794,7 @@
 
 <section class="yt" id="wideo">
   <div class="wrap">
-    <div class="sec-label rv center">05 — Poradniki wideo</div>
-    <h2 class="rv rv2"><span class="yt-tak"><span class="yt-count"></span> <span class="yt-adj">Darmowe</span> <span class="yt-noun">poradniki</span> wideo</span><span class="yt-nie">Poradnik wideo do każdego ćwiczenia</span></h2>
-    <p class="sec-sub center yt-lead rv rv2">Zobacz, jak tłumaczę ćwiczenia, zanim wybierzesz plan.</p>
+    <h2 class="rv rv2"><span class="yt-tak"><span class="yt-count"></span> <span class="yt-adj">Darmowe</span> <span class="yt-noun">poradniki</span> wideo</span><span class="yt-nie">Darmowe poradniki wideo</span></h2>
     <ul class="yt-lista rv rv3">
       <li><a class="yt-karta" href="https://www.youtube.com/playlist?list=PLNaYUUQuWmNg" target="_blank" rel="noopener">
         <span class="yt-min"><img src="assets/yt/technika-cwiczen.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#99E66D"/><path d="M27.11 23.33v17.34L41.77 32z" fill="#0B0F0D"/></svg></span></span>
@@ -1983,7 +1811,7 @@
 
 <section class="reviews" id="opinie" hidden>
   <div class="wrap">
-    <div class="sec-label rv center">06 — Opinie</div>
+    <div class="sec-label rv center">Opinie</div>
     <h2 class="sec-title rv rv2 center">Co mówią<br><span class="lime">użytkownicy aplikacji</span>.</h2>
     <p class="rev-nota rv rv2">Opinie są sprawdzane i&nbsp;pochodzą od prawdziwych użytkowników aplikacji: można je wystawić tylko z&nbsp;konta w&nbsp;aplikacji. Publikujemy wszystkie, na które autor dał zgodę — także krytyczne. Ukrywamy tylko te, które łamią regulamin (§9).</p>
     <div class="orbit-stage rv rv3">
@@ -1994,19 +1822,11 @@
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <div class="sec-label rv">07 — Częste pytania</div>
-    <h2 class="sec-title rv rv2">Masz pytania?<br>Odpowiadam wprost.</h2>
+    <h2 class="sec-title rv rv2">Masz pytania?</h2>
     <div class="faq-list rv rv3">
       <details class="faq-item">
-        <summary><span>Ile czasu zajmuje trening?</span></summary>
-        <p>Jeden trening zajmie Ci <b>45–&#8288;70&nbsp;min</b>. Zanim wybierzesz plan,
-          możesz sprawdzić, ile treningów jest przewidzianych w&nbsp;tygodniu.</p>
-      </details>
-      <details class="faq-item">
         <summary><span>Pierwszy raz na siłowni — czy dam radę?</span></summary>
-        <p>Tak, każdy plan został zbudowany i&nbsp;przedstawiony w&nbsp;ten sposób, aby był
-          zrozumiały i&nbsp;możliwy do wykonania. Jeśli właśnie zaczynasz swoją treningową
-          przygodę — sprawdź Plan&nbsp;„Początek”.</p>
+        <p>Tak. Plan&nbsp;„Początek” jest dla zaczynających i&nbsp;wracających.</p>
       </details>
       <details class="faq-item">
         <summary><span>Czy mogę najpierw spróbować?</span></summary>
@@ -2023,11 +1843,7 @@
           specjalnie dla Ciebie. W&nbsp;ciągu 4&nbsp;tygodni trwania planu masz stały kontakt z&nbsp;trenerem na czacie.</p>
       </details>
       <details class="faq-item">
-        <summary><span>Jaki sprzęt jest potrzebny?</span></summary>
-        <p>To zależy od planu. Pełną listę sprzętu widzisz na karcie planu i&nbsp;w&nbsp;aplikacji, zanim kupisz.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span>Nie mam sprzętu ani karnetu — czy mogę ćwiczyć w&nbsp;domu?</span></summary>
+        <summary><span>Czy mogę ćwiczyć w&nbsp;domu?</span></summary>
         <p>Plan&nbsp;„Początek” jest na siłownię. Pełną listę sprzętu widzisz na karcie planu.</p>
       </details>
       <details class="faq-item">
@@ -2038,9 +1854,8 @@
       <details class="faq-item" id="faq-zdrowie">
         <summary><span>Mam kontuzję albo problemy zdrowotne — czy mogę trenować?</span></summary>
         <p>Przed pierwszym treningiem porozmawiaj z&nbsp;lekarzem, jeśli chorujesz na serce, masz cukrzycę albo świeży uraz.
-          To samo dotyczy ciąży, okresu krótko po porodzie i&nbsp;powrotu do aktywności po długiej przerwie. Jeśli masz jakiekolwiek
-          wątpliwości co do swojego zdrowia, bezpośrednia konsultacja z&nbsp;lekarzem, fizjoterapeutą lub trenerem to świetny pomysł.
-          Regularne badania to część zdrowego trybu życia.</p>
+          To samo dotyczy ciąży, okresu krótko po porodzie i&nbsp;powrotu do aktywności po długiej przerwie. Masz inne wątpliwości co do swojego zdrowia?
+          Skonsultuj się z&nbsp;lekarzem lub fizjoterapeutą.</p>
       </details>
       <details class="faq-item faq-kiedy">
         <summary><span>Kiedy przerwać trening?</span></summary>
@@ -2059,15 +1874,9 @@
   <div class="wrap">
     <div class="nl-grid">
       <div>
-        <div class="sec-label rv">08 — Newsletter</div>
+        <div class="sec-label rv">Newsletter</div>
         <h2 class="rv rv2">Wskazówki treningowe na skrzynkę.</h2>
-        <p class="rv rv3">Co dostajesz za zostawienie adresu:</p>
-        <ul class="zapis-korzysci zapis-korzysci-duze rv rv3">
-          <li>konkretne wskazówki o&nbsp;treningu, jedzeniu i&nbsp;regeneracji</li>
-          <li>informacje i&nbsp;oferty dotyczące planów i&nbsp;opieki indywidualnej</li>
-        </ul>
-        <p class="rv rv3">Na start, zaraz po potwierdzeniu zapisu, dostajesz poradnik „Jak zacząć ćwiczyć po&nbsp;40: plan na pierwsze 4&nbsp;tygodnie”.</p>
-        <p class="rv rv3">Zero spamu — wypisanie jednym kliknięciem.</p>
+        <p class="rv rv3">Po potwierdzeniu zapisu dostajesz poradnik „Jak zacząć ćwiczyć po&nbsp;40: plan na pierwsze 4&nbsp;tygodnie”.</p>
       </div>
       <div class="rv rv3">
         <form class="zapis" data-zapis method="post" novalidate>
@@ -2082,7 +1891,7 @@
               chwili. Szczegóły w&nbsp;<a href="https://app.fitonlinecoach.com/polityka-prywatnosci"
               target="_blank" rel="noopener">polityce prywatności</a>.</span>
           </label>
-          <button type="submit">Zapisz się →</button>
+          <button type="submit">Zapisz się</button>
           <input type="hidden" name="fields[zrodlo_zapisu]" data-zrodlo>
           <input class="sr-only" type="text" tabindex="-1" autocomplete="off"
                  aria-hidden="true" data-pulapka>
@@ -2101,10 +1910,6 @@
     <div class="foot-grid">
       <img class="foot-logo" src="assets/logo-stopka-163.webp" alt="FitOnlineCoach" width="560" height="742" loading="lazy" decoding="async">
       <ul class="foot-links">
-        <li><a href="#dlaczego">Dlaczego</a></li>
-        <li><a href="#plan">Plan</a></li>
-        <li><a href="#o-mnie">O&nbsp;mnie</a></li>
-        <li><a href="#wideo">Wideo</a></li>
         <li><a href="https://app.fitonlinecoach.com/polityka-prywatnosci" target="_blank" rel="noopener">Polityka prywatności</a></li>
         <li><a href="https://app.fitonlinecoach.com/regulamin" target="_blank" rel="noopener">Regulamin</a></li>
         <li><a href="/poradniki/">Poradniki</a></li>
@@ -2144,7 +1949,6 @@
       <span>© 2026 FitOnlineCoach.</span>
       <span><button class="cc-link" id="ccReopen" type="button">Ustawienia cookies</button></span>
       <span><button class="cc-link" id="ruchBtn" type="button">Zatrzymaj animacje</button></span>
-      <span>Trening · Dieta · Fizjoterapia</span>
     </div>
   </div>
 </footer>
@@ -3784,29 +3588,6 @@
     void roleDetail.offsetHeight;
     roleDetail.classList.add('show');
   }));
-  const omOpis = document.getElementById('aboutOpis'), omWiecej = document.getElementById('aboutMore'),
-    omFoto = document.getElementById('aboutPhoto'), omTel = matchMedia('(max-width:767px)');
-  let omT;
-  const omUstaw = otworz => {
-    clearTimeout(omT);
-    if (otworz) { omFoto.style.height = omFoto.offsetHeight + 'px'; omFoto.style.flex = 'none'; }
-    omOpis.style.maxHeight = omOpis.scrollHeight + 'px';
-    void omOpis.offsetHeight;
-    omOpis.classList.toggle('otwarty', otworz);
-    if (!otworz) omOpis.style.maxHeight = '';
-    omWiecej.setAttribute('aria-expanded', String(otworz));
-    omWiecej.textContent = otworz ? 'Zwiń' : 'Czytaj dalej';
-    omT = setTimeout(() => {
-      if (otworz) omOpis.style.maxHeight = 'none'; else { omFoto.style.flex = ''; omFoto.style.height = ''; }
-    }, 480);
-  };
-  omWiecej.addEventListener('click', () => {
-    const otworz = !omOpis.classList.contains('otwarty');
-    const omL = document.getElementById('aboutLayer'), omG = FOC_PANELE.uklad(() => omL.getBoundingClientRect().top), nag = document.getElementById('header').offsetHeight;
-    if (!otworz && omG < nag - 2) scrollTo(0, omG + scrollY - nag);
-    omUstaw(otworz);
-  });
-  omTel.addEventListener('change', () => { if (!omTel.matches && omOpis.classList.contains('otwarty')) omUstaw(false); });
   document.querySelectorAll('.role').forEach(btn => {
     const down = () => btn.classList.add('press');
     const up = () => btn.classList.remove('press');
@@ -3820,8 +3601,8 @@
     {
       tag: 'Dla początkujących · na siłownię', title: 'Początek',
       weeks: 4, workouts: 12, exercises: 50, minutes: 700,
-      desc: 'Cztery tygodnie prostych, konkretnych treningów angażujących całe ciało.',
-      feats: ['Poradnik wideo do każdego ćwiczenia', 'Wszystko po polsku, krok po kroku', 'Działa w telefonie, tablecie i komputerze'],
+      desc: 'Proste treningi całego ciała.',
+      feats: ['Poradnik wideo do każdego ćwiczenia', 'Działa w telefonie, tablecie i komputerze'],
       img: 'assets/plan_poczatek_karta.jpg', alt: 'Tomek w rotacji tułowia w siadzie z piłką lekarską; na podłodze sali logo FitOnlineCoach',
       url: 'https://app.fitonlinecoach.com/plany/poczatek?kup=1', cta: 'Kup plan', ctaCena: '79 zł — jednorazowo'
     }
@@ -4143,7 +3924,7 @@
     };
     if (stack) {
       const dl = q('#dlaczego'), om = q('#o-mnie');
-      if (widoczny(dl)) kurtyna('dlaczego', 'jak', dl);
+      const wl0 = q('#whyLayer'); if (widoczny(wl0)) blok('dlaczego', wl0);
       [['plan', '#plan']].forEach(([id, s]) => { const el = q(s); if (widoczny(el)) blok(id, el); });
       if (widoczny(om)) kurtyna('omnie', 'haslo', om);
     } else {
