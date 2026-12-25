@@ -21,7 +21,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div class="cc" id="cc" role="di
       <b>Ciasteczka</b>
       <p><span data-cc="ga4" hidden>Za Twoją zgodą FitOnlineCoach włącza statystyki Google
         Analytics oraz reklamy Meta (m.in. Facebook, Instagram)
-        i&nbsp;Google: pomiar i&nbsp;dopasowanie reklam do
+        i&nbsp;Google: pomiar (także zakupów w&nbsp;aplikacji) i&nbsp;dopasowanie reklam do
         Ciebie. Korzystają z&nbsp;plików cookies i&nbsp;adresu
         IP. Zgodę wycofasz w&nbsp;„Ustawieniach cookies” na dole strony.</span><span data-cc="!ga4">Na Twoim urządzeniu zapisujemy pliki niezbędne do działania strony. Reklamy — tylko za zgodą.</span>
         Szczegóły w&nbsp;<a href="https://app.fitonlinecoach.com/polityka-prywatnosci" target="_blank" rel="noopener">polityce prywatności</a>.</p>
@@ -47,7 +47,9 @@ document.body.insertAdjacentHTML('afterbegin', `<div class="cc" id="cc" role="di
         <label for="ccMktCb"><b>Reklamy</b>
           <span data-cc="ads" hidden>Meta (m.in. Facebook, Instagram) i&nbsp;Google: mierzymy skuteczność naszych reklam
             i&nbsp;dopasowujemy je do Ciebie. Za tą zgodą aplikacja zapamięta też w&nbsp;przeglądarce na 30 dni, z&nbsp;której
-            reklamy lub linku do nas trafiasz. <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">Jak Google wykorzystuje dane.</a></span><span data-cc="!ads">Za tą zgodą
+            reklamy lub linku do nas trafiasz, a&nbsp;po opłaceniu planu serwer aplikacji zgłosi ten zakup do Meta, z&nbsp;identyfikatorem
+            kliknięcia reklamy, identyfikatorem z&nbsp;pliku cookie „_fbp” i&nbsp;danymi o&nbsp;przeglądarce (bez imienia, <span style="white-space:nowrap">e-maila,</span> adresu IP
+            i&nbsp;danych o&nbsp;zdrowiu). <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">Jak Google wykorzystuje dane.</a></span><span data-cc="!ads">Za tą zgodą
             aplikacja zapamięta w&nbsp;przeglądarce na 30 dni, z&nbsp;której reklamy lub linku do nas trafiasz.</span></label>
       </div>
       <div class="cc-btns">
@@ -70,7 +72,10 @@ document.body.insertAdjacentHTML('afterbegin', `<div class="cc" id="cc" role="di
      (f = Meta, g = Google Ads, a = GA4; '' = sama pamięć źródła w apce). Apka go nie czyta. Gdy zestaw się zmieni
      (wpisany identyfikator), strona pyta od nowa — zgoda dana przy opisie bez Instagrama i Google nie może włączyć
      Pixela (art. 4 pkt 11 i art. 7 RODO przez art. 400 PKE). „a” zapisujemy tylko, gdy wiersz „Statystyki” był w banerze. */
-  const NAZWA = 'foc_consent', WERSJA = 2, DNI = 365;
+  /* 2026-12-20 (fala 1, U3): WERSJA 3 i brzmienia F i G jak na stronie głównej (paczka v3, prawo 8.12). Ta sama wersja
+     na całej domenie — inaczej strona i poradnik nawzajem odrzucają swoje decyzje i okienko pyta na zmianę.
+     Bez otwierania z #ustawienia-cookies: odnośnik „Ustawienia reklam” z apki prowadzi na stronę główną. */
+  const NAZWA = 'foc_consent', WERSJA = 3, DNI = 365;
   const cfg = window.FOC_MARKETING || {};
   const el = id => document.getElementById(id);
   const baner = el('cc');
@@ -165,15 +170,17 @@ document.body.insertAdjacentHTML('afterbegin', `<div class="cc" id="cc" role="di
        (InitiateCheckout, Lead…) i odczyty _fbp. Dlatego: revoke dla Meta, skasowanie ciasteczek wycofanego celu
        (każdy wariant domeny) i przeładowanie — po nim narzędzia bez zgody się nie wczytają. Wybór jest już zapisany
        wyżej, a Google dostał „denied". Art. 7 ust. 3 i art. 6 ust. 1 lit. a RODO, art. 399–400 PKE. */
-    const cofaReklamy = (pixelWczytany || adsWczytane) && !z.m;
-    const cofaStaty = ga4Wczytane && !z.a;
-    if (cofaReklamy || cofaStaty) {
-      try { if (cofaReklamy && window.fbq) fbq('consent', 'revoke'); } catch (_) {}
-      const doSkasowania = n => (cofaReklamy && /^(_fbp|_fbc|_gcl_.+)$/.test(n)) || (cofaStaty && /^(_ga|_ga_.+)$/.test(n));
-      document.cookie.split('; ').map(c => c.split('=')[0]).filter(doSkasowania).forEach(n =>
-        ['', domena(), '; domain=' + location.hostname].forEach(d => {
-          document.cookie = n + '=; path=/' + d + '; max-age=0';
-        }));
+    /* 2026-12-20 (fala 1, U4): pliki cookie celu bez zgody kasujemy ZAWSZE, nie tylko gdy narzędzie jest wczytane teraz.
+       Po przejściu na v3 zgoda v2 jest nieważna, więc Pixel się nie wczytuje, a _fbp/_ga z czasów v2 zostawały po odmowie
+       (polityka pkt 10: „skasuje ich pliki cookies”). Przeładowanie tylko wtedy, gdy trzeba wyłączyć wczytany skrypt. */
+    const przeladuj = ((pixelWczytany || adsWczytane) && !z.m) || (ga4Wczytane && !z.a);
+    try { if (!z.m && window.fbq) fbq('consent', 'revoke'); } catch (_) {}
+    const doSkasowania = n => (!z.m && /^(_fbp|_fbc|_gcl_.+)$/.test(n)) || (!z.a && /^(_ga|_ga_.+)$/.test(n));
+    document.cookie.split('; ').map(c => c.split('=')[0]).filter(doSkasowania).forEach(n =>
+      ['', domena(), '; domain=' + location.hostname].forEach(d => {
+        document.cookie = n + '=; path=/' + d + '; max-age=0';
+      }));
+    if (przeladuj) {
       location.reload();
       return;
     }

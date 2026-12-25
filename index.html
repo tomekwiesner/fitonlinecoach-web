@@ -218,6 +218,7 @@
     opacity:0;animation:fadeUp .8s .3s forwards}
   .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:0;
     opacity:0;animation:fadeUp .8s .45s forwards}
+  .hero-trial{margin:8px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted);text-wrap:balance}
   @keyframes wordUp{to{opacity:1;transform:translateY(0)}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
   .btn{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;
@@ -1497,7 +1498,7 @@
       <b>Ciasteczka</b>
       <p><span data-cc="ga4" hidden>Za Twoją zgodą FitOnlineCoach włącza statystyki Google
         Analytics oraz reklamy Meta (m.in. Facebook, Instagram)
-        i&nbsp;Google: pomiar i&nbsp;dopasowanie reklam do
+        i&nbsp;Google: pomiar (także zakupów w&nbsp;aplikacji) i&nbsp;dopasowanie reklam do
         Ciebie. Korzystają z&nbsp;plików cookies i&nbsp;adresu
         IP. Zgodę wycofasz w&nbsp;„Ustawieniach cookies” na dole strony.</span><span data-cc="!ga4">Na Twoim urządzeniu zapisujemy pliki niezbędne do działania strony. Reklamy — tylko za zgodą.</span>
         Szczegóły w&nbsp;<a href="https://app.fitonlinecoach.com/polityka-prywatnosci" target="_blank" rel="noopener">polityce prywatności</a>.</p>
@@ -1523,7 +1524,9 @@
         <label for="ccMktCb"><b>Reklamy</b>
           <span data-cc="ads" hidden>Meta (m.in. Facebook, Instagram) i&nbsp;Google: mierzymy skuteczność naszych reklam
             i&nbsp;dopasowujemy je do Ciebie. Za tą zgodą aplikacja zapamięta też w&nbsp;przeglądarce na 30 dni, z&nbsp;której
-            reklamy lub linku do nas trafiasz. <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">Jak Google wykorzystuje dane.</a></span><span data-cc="!ads">Za tą zgodą
+            reklamy lub linku do nas trafiasz, a&nbsp;po opłaceniu planu serwer aplikacji zgłosi ten zakup do Meta, z&nbsp;identyfikatorem
+            kliknięcia reklamy, identyfikatorem z&nbsp;pliku cookie „_fbp” i&nbsp;danymi o&nbsp;przeglądarce (bez imienia, <span style="white-space:nowrap">e-maila,</span> adresu IP
+            i&nbsp;danych o&nbsp;zdrowiu). <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">Jak Google wykorzystuje dane.</a></span><span data-cc="!ads">Za tą zgodą
             aplikacja zapamięta w&nbsp;przeglądarce na 30 dni, z&nbsp;której reklamy lub linku do nas trafiasz.</span></label>
       </div>
       <div class="cc-btns">
@@ -1585,6 +1588,7 @@
         <span class="bj-main">Dołącz</span>
         <span class="bj-sub">79 zł</span>
       </a>
+      <p class="hero-trial">Pierwszy tydzień za darmo, bez karty.</p>
     </div>
   </div>
 </div>
@@ -1955,7 +1959,7 @@
 
 <script>
 (() => {
-  const NAZWA = 'foc_consent', WERSJA = 2, DNI = 365;
+  const NAZWA = 'foc_consent', WERSJA = 3, DNI = 365;
   const cfg = window.FOC_MARKETING || {};
   const el = id => document.getElementById(id);
   const baner = el('cc');
@@ -2023,15 +2027,14 @@
       ad_personalization: reklamyGoogle,
       analytics_storage: z.a ? 'granted' : 'denied'
     });
-    const cofaReklamy = (pixelWczytany || adsWczytane) && !z.m;
-    const cofaStaty = ga4Wczytane && !z.a;
-    if (cofaReklamy || cofaStaty) {
-      try { if (cofaReklamy && window.fbq) fbq('consent', 'revoke'); } catch (_) {}
-      const doSkasowania = n => (cofaReklamy && /^(_fbp|_fbc|_gcl_.+)$/.test(n)) || (cofaStaty && /^(_ga|_ga_.+)$/.test(n));
-      document.cookie.split('; ').map(c => c.split('=')[0]).filter(doSkasowania).forEach(n =>
-        ['', domena(), '; domain=' + location.hostname].forEach(d => {
-          document.cookie = n + '=; path=/' + d + '; max-age=0';
-        }));
+    const przeladuj = ((pixelWczytany || adsWczytane) && !z.m) || (ga4Wczytane && !z.a);
+    try { if (!z.m && window.fbq) fbq('consent', 'revoke'); } catch (_) {}
+    const doSkasowania = n => (!z.m && /^(_fbp|_fbc|_gcl_.+)$/.test(n)) || (!z.a && /^(_ga|_ga_.+)$/.test(n));
+    document.cookie.split('; ').map(c => c.split('=')[0]).filter(doSkasowania).forEach(n =>
+      ['', domena(), '; domain=' + location.hostname].forEach(d => {
+        document.cookie = n + '=; path=/' + d + '; max-age=0';
+      }));
+    if (przeladuj) {
       location.reload();
       return;
     }
@@ -2066,13 +2069,15 @@
 
   const ZRODLO_WIZYTY = /^(utm_[a-z]+|gclid|gbraid|wbraid|fbclid|ttclid|msclkid)$/;
   const utmStrony = [...new URLSearchParams(location.search)].filter(([k]) => ZRODLO_WIZYTY.test(k));
-  if (utmStrony.length) document.querySelectorAll('a[href*="app.fitonlinecoach.com"]:not([href*="/regulamin"]):not([href*="/polityka"])').forEach(a => {
+  const doklejZrodlo = a => {
     try {
       const u = new URL(a.href);
       utmStrony.forEach(([k, v]) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v.slice(0, 500)); });
       a.href = u.toString();
     } catch (_) {   }
-  });
+  };
+  window.FOC_DOKLEJ_ZRODLO = doklejZrodlo;
+  if (utmStrony.length) document.querySelectorAll('a[href*="app.fitonlinecoach.com"]:not([href*="/regulamin"]):not([href*="/polityka"])').forEach(doklejZrodlo);
 
   document.addEventListener('click', e => {
     const a = e.target && e.target.closest ? e.target.closest('a[href*="app.fitonlinecoach.com"]') : null;
@@ -2090,8 +2095,7 @@
       const etykieta = adsWczytane && (cfg.adsKonwersje || {})[oferta];
       if (etykieta) gtag('event', 'conversion', Object.assign({send_to: cfg.googleAdsId + '/' + etykieta}, cena ? {value: cena, currency: 'PLN'} : {}));
       if (pixelWczytany && window.fbq) {
-        if (cena) fbq('track', 'InitiateCheckout', {value: cena, currency: 'PLN', content_ids: [oferta], content_type: 'product'});
-        else fbq('trackCustom', 'Dolacz');
+        fbq('track', 'InitiateCheckout', cena ? {value: cena, currency: 'PLN', content_ids: [oferta], content_type: 'product'} : {});
       }
     } catch (_) {   }
   }, true);
@@ -2109,9 +2113,15 @@
   window.FOC_SLEDZENIE_AKTYWNE = czySledzimy;
   el('ccReopen').hidden = !czySledzimy;
 
+  const zLinku = () => {
+    if (!czySledzimy || location.hash !== '#ustawienia-cookies') return false;
+    el('ccOpts').classList.add('show'); pokaz();
+    history.replaceState(null, '', location.pathname + location.search); return true;
+  };
+  window.addEventListener('hashchange', zLinku);
   const zapisana = odczytaj();
   if (zapisana) zastosuj(zapisana, false);
-  else if (czySledzimy) setTimeout(pokaz, 900);
+  if (!zLinku() && !zapisana && czySledzimy) setTimeout(pokaz, 900);
 })();
 </script>
 
@@ -3619,7 +3629,7 @@
       const cta = document.getElementById('planCta');
       document.getElementById('planCtaGlowny').textContent = p.cta;
       document.getElementById('planCtaCena').textContent = p.ctaCena || '';
-      if (p.url) { cta.href = p.url; cta.classList.remove('disabled'); }
+      if (p.url) { cta.href = p.url; if (window.FOC_DOKLEJ_ZRODLO) FOC_DOKLEJ_ZRODLO(cta); cta.classList.remove('disabled'); }
       else { cta.removeAttribute('href'); cta.classList.add('disabled'); }
       const img = document.getElementById('planImg');
       img.removeAttribute('srcset'); img.src = p.img; img.alt = p.alt;
